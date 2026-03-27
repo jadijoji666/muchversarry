@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Eternal Story</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-soft: #fff5f7;
+            --main-pink: #ffc2d1;
+            --deep-pink: #fb6f92;
+            --text-dark: #2d3436;
+            --text-gray: #636e72;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        
+        body {
+            background: radial-gradient(circle at top left, #fff0f3 0%, #fffbfc 100%);
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+            overflow: hidden; color: var(--text-dark);
+        }
+
+        /* Animated Background Elements */
+        .floating-icon {
+            position: absolute; color: var(--main-pink); opacity: 0.3;
+            pointer-events: none; z-index: 1; animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            width: 100%; max-width: 390px; height: 100vh;
+            background: white; position: relative; overflow: hidden;
+            display: flex; flex-direction: column; z-index: 10;
+        }
+
+        @media (min-width: 500px) {
+            .container { height: 820px; border-radius: 40px; border: 10px solid #2d3436; box-shadow: 0 40px 100px rgba(251, 111, 146, 0.3); }
+        }
+
+        .page { display: none; height: 100%; width: 100%; padding: 30px; overflow-y: auto; }
+        .active { display: flex; flex-direction: column; animation: fadeIn 0.8s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+
+        /* --- LOGIN SECTION --- */
+        #login-page { justify-content: center; align-items: center; text-align: center; background: linear-gradient(180deg, #fff0f3 0%, #ffffff 100%); }
+        .login-box {
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+            padding: 40px 25px; border-radius: 35px; width: 100%;
+            border: 2px solid var(--main-pink); box-shadow: 0 15px 35px rgba(251, 111, 146, 0.1);
+        }
+        .login-box i { font-size: 3rem; color: var(--deep-pink); margin-bottom: 15px; }
+        h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.8rem; margin-bottom: 8px; color: var(--text-dark); }
+        .login-box p { font-size: 0.9rem; color: var(--text-gray); margin-bottom: 30px; line-height: 1.5; }
+        input {
+            width: 100%; padding: 18px; border-radius: 15px; border: 1.5px solid #eee;
+            background: #fff; margin-bottom: 12px; outline: none; transition: 0.3s; font-size: 1rem; text-align: center;
+        }
+        input:focus { border-color: var(--deep-pink); box-shadow: 0 0 10px rgba(251, 111, 146, 0.1); }
+        .btn-main { background: var(--text-dark); color: white; border: none; padding: 18px; border-radius: 15px; font-weight: 700; width: 100%; cursor: pointer; transition: 0.3s; }
+
+        /* --- CHAT SECTION --- */
+        .chat-header { padding: 60px 20px 15px; border-bottom: 1px solid #f8f8f8; text-align: center; background: #fff; position: sticky; top: 0; z-index: 50; }
+        .status-typing { font-size: 0.75rem; color: var(--deep-pink); font-weight: 800; letter-spacing: 1px; margin-top: 4px; }
+        .bubble {
+            max-width: 85%; padding: 14px 18px; border-radius: 20px; font-size: 0.95rem;
+            margin-bottom: 8px; display: none; line-height: 1.5; background: #f1f1f1; align-self: flex-start; border-bottom-left-radius: 4px;
+        }
+        .bubble.mine { background: var(--main-pink); color: white; align-self: flex-end; border-bottom-left-radius: 20px; border-bottom-right-radius: 4px; }
+        .chat-gap { margin-bottom: 25px; display: none; }
+
+        /* --- MENU SECTION --- */
+        .card {
+            background: #fff; padding: 20px; border-radius: 25px; border: 1px solid #f5f5f5;
+            display: flex; align-items: center; gap: 15px; cursor: pointer; transition: 0.3s;
+            margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .card:hover { transform: translateX(8px); border-color: var(--main-pink); }
+        .card-icon { width: 55px; height: 55px; background: var(--bg-soft); border-radius: 18px; display: flex; align-items: center; justify-content: center; color: var(--deep-pink); font-size: 1.3rem; }
+        .card-info h3 { font-size: 1.1rem; font-weight: 700; }
+        .card-info p { font-size: 0.8rem; color: var(--text-gray); }
+
+        /* --- TIMELINE SECTION --- */
+        .timeline { border-left: 2px dashed var(--main-pink); padding-left: 25px; margin-left: 10px; margin-top: 20px; }
+        .step { position: relative; margin-bottom: 35px; }
+        .step::before { content: ""; position: absolute; left: -32px; top: 6px; width: 12px; height: 12px; background: white; border: 3px solid var(--deep-pink); border-radius: 50%; }
+        .step b { font-size: 0.75rem; color: var(--deep-pink); letter-spacing: 1px; }
+        .step p { font-size: 1.05rem; font-weight: 600; margin-top: 4px; line-height: 1.4; }
+
+        /* --- TEXT SECTION --- */
+        .journal-entry { background: var(--bg-soft); padding: 30px; border-radius: 30px; line-height: 1.9; font-size: 0.95rem; position: relative; }
+        .journal-entry i { position: absolute; top: -15px; right: 20px; font-size: 2.5rem; color: var(--main-pink); opacity: 0.5; }
+        .back { cursor: pointer; color: var(--text-gray); font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; font-size: 0.8rem; }
+        .hopes-card { border-left: 5px solid var(--deep-pink); background: white; padding: 25px; border-radius: 0 25px 25px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.04); line-height: 1.8; }
+    </style>
+</head>
+<body>
+
+    <div id="deco-container"></div>
+
+    <div class="container">
+        
+        <section id="p-login" class="page active">
+            <div class="login-box">
+                <i class="fas fa-heart-pulse"></i>
+                <h1>Welcome Home,</h1>
+                <p>A digital sanctuary built for us. <br>Please enter the secret key to continue.</p>
+                <input type="text" id="user" placeholder="Nickname">
+                <input type="password" id="pass" placeholder="Date (DDMMYY)">
+                <button class="btn-main" onclick="auth()">Unlock Memory</button>
+            </div>
+        </section>
+
+        <section id="p-chat" class="page" style="padding:0;">
+            <div class="chat-header">
+                <div style="font-weight: 800; font-size: 1.1rem;">ur hubby</div>
+                <div id="typing-status" class="status-typing"></div>
+            </div>
+            <div id="chat-box" style="display:flex; flex-direction:column; padding:25px; flex-grow:1; overflow-y:auto;">
+                </div>
+        </section>
+
+        <section id="p-menu" class="page">
+            <h1 style="margin-top:20px; font-family:'Plus Jakarta Sans'; font-size: 2rem;">Chapters</h1>
+            <p style="color:var(--text-gray); margin-bottom:30px;">Every moment that brought us here.</p>
+            
+            <div class="card" onclick="go('p-timeline')">
+                <div class="card-icon"><i class="fas fa-map-location-dot"></i></div>
+                <div class="card-info"><h3>The Odyssey</h3><p>Our roadmap through the years.</p></div>
+            </div>
+            <div class="card" onclick="go('p-gratitude')">
+                <div class="card-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <div class="card-info"><h3>Gratitude</h3><p>A letter from my deepest soul.</p></div>
+            </div>
+            <div class="card" onclick="go('p-hopes')">
+                <div class="card-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+                <div class="card-info"><h3>The Horizon</h3><p>Dreams of what's yet to come.</p></div>
+            </div>
+        </section>
+
+        <section id="p-timeline" class="page">
+            <div class="back" onclick="go('p-menu')"><i class="fas fa-arrow-left"></i> BACK</div>
+            <h1 style="margin-bottom:10px;">Our Odyssey</h1>
+            <div class="timeline">
+                <div class="step"><b>2019</b><p>The universe whispered your name; our first chat.</p></div>
+                <div class="step"><b>11 Dec 2021</b><p>We officially began, learning what it truly means to love.</p></div>
+                <div class="step"><b>26 July 2023</b><p>Fate brought us back; a soulful restart of our journey.</p></div>
+                <div class="step"><b>8 Oct 2023</b><p>The joy of witnessing another year of your life.</p></div>
+                <div class="step"><b>13 Oct 2023</b><p>A sweet beginning; the memory of our first kiss.</p></div>
+                <div class="step"><b>22 Oct 2023</b><p>Entering your world; meeting your big family.</p></div>
+                <div class="step"><b>12 Oct 2024</b><p>Defeating the distance; home in each other's arms again.</p></div>
+                <div class="step"><b>8 July 2025</b><p>Chasing peaks together; our first mountain adventure.</p></div>
+                <div class="step"><b>19 Mar 2026</b><p>Sharing meals and smiles with those you love.</p></div>
+                <div class="step"><b>24 Mar 2026</b><p>Atop the world; we conquered Ciremai together.</p></div>
+                <div class="step"><b>The Present</b><p style="color:var(--text-gray); font-weight:400; font-style:italic;">Writing beautiful chapters, day by day...</p></div>
+                <div class="step" style="margin-top:60px;">
+                    <b style="color:var(--deep-pink);">3 Jan 2031</b>
+                    <p style="font-size:1.4rem; color:var(--deep-pink); font-weight:800;">Our Vows & Eternal Home.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="p-gratitude" class="page">
+            <div class="back" onclick="go('p-menu')"><i class="fas fa-arrow-left"></i> BACK</div>
+            <h1>Gratitude</h1>
+            <div class="journal-entry" style="margin-top:20px;">
+                <i class="fas fa-quote-right"></i>
+                To my anchor and my peace—thank you for being the most beautiful part of my reality. I am profoundly grateful for the way you handle my imperfections with such grace and for the quiet strength you give me every single day. 
+                <br><br>
+                Thank you for choosing me, even in the moments when I find it hard to choose myself. Your love has been a sanctuary, and I am forever lucky to call you mine.
+            </div>
+        </section>
+
+        <section id="p-hopes" class="page">
+            <div class="back" onclick="go('p-menu')"><i class="fas fa-arrow-left"></i> BACK</div>
+            <h1>The Horizon</h1>
+            <div class="hopes-card" style="margin-top:20px;">
+                I dream of a future where every morning begins with your smile and every evening ends in your embrace. I hope we keep adventuring—not just to mountain peaks, but through every season life throws our way. 
+                <br><br>
+                My only hope is that we never stop growing together, never stop being each other’s safest place, and that the path we walk always leads us closer to the life we've built in our dreams. I'm all in, for everything.
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Decoration
+        const icons = ['fa-heart', 'fa-star', 'fa-seedling', 'fa-cloud'];
+        function createDeco() {
+            const i = document.createElement('i');
+            i.className = `floating-icon fas ${icons[Math.floor(Math.random()*icons.length)]}`;
+            i.style.left = Math.random() * 100 + 'vw';
+            i.style.fontSize = Math.random() * 10 + 10 + 'px';
+            i.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.getElementById('deco-container').appendChild(i);
+            setTimeout(() => i.remove(), 7000);
+        }
+        setInterval(createDeco, 1000);
+
+        // Logic
+        function go(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(id === 'p-chat') runChat();
+        }
+
+        function auth() {
+            const u = document.getElementById('user').value.toLowerCase();
+            const p = document.getElementById('pass').value;
+            if(u === 'rockstar' && p === '260723') go('p-chat');
+            else alert("The key doesn't fit, my love. ❤️");
+        }
+
+        // CHAT SCRIPT (100% PERSIS REQ)
+        const scripts = [
+            {t: "hey hun!", m: 0},
+            {t: "are you free for a minute?", m: 0},
+            {t: "i made something for you...", m: 0},
+            {t: "but please don’t expect something too fancy", m: 0},
+            {t: "it’s just… something small, from me", m: 0},
+            {t: "gap"},
+            {t: "so… happy mensiversary ❤️", m: 1},
+            {t: "i know i didn’t say it first this time", m: 1},
+            {t: "gap"},
+            {t: "and i think i owe you an apology", m: 0},
+            {t: "for what i did earlier", m: 0},
+            {t: "gap"},
+            {t: "i was actually trying something stupid", m: 0},
+            {t: "i wanted to see if you would remember it first", m: 0},
+            {t: "gap"},
+            {t: "turns out… you did", m: 0},
+            {t: "and instead, i ended up hurting you", m: 0},
+            {t: "gap"},
+            {t: "i’m really sorry, seriously", m: 0},
+            {t: "that wasn’t fair to you at all", m: 0},
+            {t: "you didn’t deserve that", m: 0},
+            {t: "gap"},
+            {t: "but honestly… that moment made me realize something", m: 0},
+            {t: "you care more than i sometimes notice", m: 0},
+            {t: "gap"},
+            {t: "and i shouldn’t be testing something that’s already real", m: 0},
+            {t: "gap"},
+            {t: "i’m really lucky to have you", m: 0},
+            {t: "and i mean that, not just today", m: 0},
+            {t: "gap"},
+            {t: "you’ve been so patient with me", m: 0},
+            {t: "even when i do things like this", m: 0},
+            {t: "gap"},
+            {t: "so yeah… lesson learned", m: 0},
+            {t: "no more weird 'tests' from me", m: 0},
+            {t: "promise :)", m: 0},
+            {t: "gap"},
+            {t: "thank you for staying", m: 0},
+            {t: "thank you for caring", m: 0},
+            {t: "and thank you for being you", m: 0},
+            {t: "gap"},
+            {t: "happy mensiversary ❤️", m: 1}
+        ];
+
+        function runChat() {
+            const box = document.getElementById('chat-box');
+            const stat = document.getElementById('typing-status');
+            let i = 0;
+            function add() {
+                if(i < scripts.length) {
+                    if(scripts[i].t === "gap") {
+                        const g = document.createElement('div');
+                        g.className = 'chat-gap'; g.style.display = 'block';
+                        box.appendChild(g); i++; add();
+                    } else {
+                        stat.innerText = "ur hubby is typing...";
+                        setTimeout(() => {
+                            stat.innerText = "";
+                            const b = document.createElement('div');
+                            b.className = scripts[i].m ? 'bubble mine' : 'bubble';
+                            b.innerText = scripts[i].t; b.style.display = 'block';
+                            box.appendChild(b); i++;
+                            box.parentElement.scrollTo({top: box.parentElement.scrollHeight, behavior: 'smooth'});
+                            add();
+                        }, 1800);
+                    }
+                } else {
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-main'; btn.innerText = "The Story Continues ➔";
+                    btn.style.marginTop = "25px";
+                    btn.onclick = () => go('p-menu');
+                    box.appendChild(btn);
+                }
+            }
+            add();
+        }
+    </script>
+</body>
+</html>
